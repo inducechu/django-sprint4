@@ -1,4 +1,5 @@
-from django.urls import path
+from django.urls import path, re_path, reverse_lazy
+from django.views.generic import RedirectView
 
 from . import views
 
@@ -6,6 +7,11 @@ app_name = 'blog'
 
 urlpatterns = [
     path('', views.index, name='index'),
+    re_path(
+        r'^category/(?P<category_slug>)$',
+        RedirectView.as_view(url=reverse_lazy('blog:index')),
+        name='category_posts',
+    ),
     path('category/<slug:category_slug>/', views.category_posts,
          name='category_posts'),
     path('profile/<str:username>/', views.profile, name='profile'),
